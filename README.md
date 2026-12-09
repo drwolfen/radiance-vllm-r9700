@@ -7,6 +7,11 @@
 [![PyTorch: 2.12.1+rocm7.14](https://img.shields.io/badge/PyTorch-2.12.1%2Brocm7.14-red.svg)]()
 [![Release: v0.11.0](https://img.shields.io/badge/Release-v0.11.0-green.svg)](https://github.com/drwolfen/radiance-vllm-r9700/releases/tag/v0.11.0)
 
+> [!WARNING]
+> **OBSOLETE & ARCHIVED:** This repository (`vllm` + PyTorch 2.12 + ROCm 7.14) is **obsolete** and no longer maintained. It has been replaced by the native Rust + C++20/HIP **Radiance v3.0.0** inference engines tuned for dual AMD Radeon AI PRO R9700 (`gfx1201`) GPUs:
+> - **Qwen3.8-Flash-Next Uncensored (direct replacement):** https://github.com/drwolfen/qwen3.8-flash-next-r9700-radiance
+> - **Qwen4-35B-A3B Uncensored:** https://github.com/drwolfen/qwen4-35b-a3b-r9700-radiance
+
 An optimized, production-grade vLLM inference server specifically engineered for **Dual AMD Radeon AI PRO R9700 GPUs (`gfx1201 / RDNA4`)** running in Tensor Parallel (`TP=2`).
 
 It bundles a hardened, tested **ROCm 7.14.0 / 7.2.4 + PyTorch 2.12.1 + Triton 3.7.1 + AITER 0.1.20 + vLLM 0.28.0** stack with hand-written RDNA4 matrix/attention kernels (`libr4d`), custom W4A8 fp8-WMMA GEMM, P2P PCIe one-shot all-reduce, aligned Mamba prefix caching, and dynamic MTP drafting.
